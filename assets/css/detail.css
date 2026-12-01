@@ -1,0 +1,607 @@
+/* ---------- Container (dialog) ---------- */
+
+.detail {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--c, #a4acaf);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.detail[open] {
+    display: flex;
+    animation: detail-in .4s var(--ease-out);
+}
+
+.detail::backdrop {
+    background: rgba(20, 24, 31, .5);
+    backdrop-filter: blur(2px);
+}
+
+@keyframes detail-in {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+}
+
+.detail__scroll {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition: background-color .35s;
+}
+
+/* ---------- Topo colorido ---------- */
+
+.detail__hero {
+    position: relative;
+    padding: calc(12px + env(safe-area-inset-top)) 24px 0;
+    color: #fff;
+    isolation: isolate;
+}
+
+.detail__hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -60px;
+    left: -60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 36px;
+    background: rgba(255, 255, 255, .12);
+    transform: rotate(-20deg);
+}
+
+.detail__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -10px;
+}
+
+.detail__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #fff;
+    transition: background-color .2s, transform .16s var(--ease-out);
+}
+
+.detail__icon svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2.5;
+}
+
+.detail__icon:active {
+    transform: scale(.9);
+}
+
+@media (hover: hover) {
+    .detail__icon:hover {
+        background: rgba(255, 255, 255, .18);
+    }
+}
+
+.detail__icon[aria-pressed='true'] svg {
+    fill: #fff;
+    animation: heart-pop .35s var(--ease-out);
+}
+
+@keyframes heart-pop {
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+.detail__title {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.detail__name {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    overflow-wrap: anywhere;
+}
+
+.detail__number {
+    flex: none;
+    padding-bottom: 6px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    opacity: .85;
+}
+
+.detail__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.detail__types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.detail__types .pill {
+    padding: 4px 16px;
+    font-size: .8125rem;
+}
+
+.detail__genus {
+    font-size: .875rem;
+    font-weight: 500;
+    opacity: .85;
+    text-align: right;
+}
+
+.detail__art {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    height: 230px;
+    margin: 4px auto -56px;
+}
+
+.detail__art::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 210px;
+    aspect-ratio: 1;
+    background: url('../img/pokeball.svg') center / contain no-repeat;
+    opacity: .2;
+    animation: spin 24s linear infinite;
+}
+
+.detail__art img {
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .2));
+    animation: art-in .5s var(--ease-out) both;
+}
+
+@keyframes art-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.94);
+    }
+}
+
+/* ---------- Painel branco ---------- */
+
+.detail__panel {
+    flex: 1;
+    position: relative;
+    padding: 64px 24px calc(32px + env(safe-area-inset-bottom));
+    border-radius: 32px 32px 0 0;
+    background: var(--surface);
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+}
+
+.tab {
+    position: relative;
+    padding: 0 4px 14px;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: color .2s;
+}
+
+.tab::after {
+    content: '';
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--brand);
+    transform: scaleX(0);
+    transition: transform .25s var(--ease-out);
+}
+
+.tab[aria-selected='true'] {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.tab[aria-selected='true']::after {
+    transform: scaleX(1);
+}
+
+.tabpanel {
+    padding-top: 24px;
+    animation: fade-in .3s var(--ease-out);
+}
+
+.tabpanel:focus-visible {
+    outline-offset: 4px;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+.section-title {
+    margin: 28px 0 14px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.flavor {
+    margin-bottom: 20px;
+    font-size: .875rem;
+    line-height: 1.7;
+    color: #5b636d;
+}
+
+.rows {
+    display: grid;
+    grid-template-columns: minmax(96px, 30%) 1fr;
+    row-gap: 14px;
+    column-gap: 12px;
+    margin: 0;
+    font-size: .875rem;
+}
+
+.rows dt {
+    color: var(--muted);
+}
+
+.rows dd {
+    margin: 0;
+    font-weight: 500;
+    text-transform: none;
+}
+
+.gender {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.gender__male {
+    color: #4a90e2;
+}
+
+.gender__female {
+    color: #f17ab8;
+}
+
+/* ---------- Stats ---------- */
+
+.stats {
+    display: grid;
+    grid-template-columns: 64px 36px 1fr;
+    align-items: center;
+    row-gap: 16px;
+    column-gap: 8px;
+    margin: 0;
+    font-size: .875rem;
+}
+
+.stats dt {
+    color: var(--muted);
+}
+
+.stats dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.stats__bar {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.stats__bar span {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    border-radius: inherit;
+    background: var(--bar, var(--good));
+    transform-origin: left;
+    animation: bar-grow .8s var(--ease-out) both;
+}
+
+@keyframes bar-grow {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+.muted-text {
+    font-size: .875rem;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.defenses {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px 6px;
+    margin-top: 16px;
+}
+
+.defense {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.defense__type {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 48px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--c);
+    color: #fff;
+    font-size: .625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+}
+
+.defense.is-neutral {
+    opacity: .35;
+}
+
+.defense.is-weak .defense__value {
+    color: var(--bad);
+}
+
+.defense.is-resist .defense__value {
+    color: var(--good);
+}
+
+/* ---------- Evolução ---------- */
+
+.evolution {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.evo-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+.evo-poke {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 16px;
+    color: inherit;
+    font-size: .875rem;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .2s;
+}
+
+@media (hover: hover) {
+    a.evo-poke:hover {
+        background: var(--soft);
+    }
+}
+
+.evo-poke__img {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    isolation: isolate;
+}
+
+.evo-poke__img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('../img/pokeball.svg') center / contain no-repeat;
+    filter: brightness(0);
+    opacity: .05;
+}
+
+.evo-poke__img img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+}
+
+.evo-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    max-width: 96px;
+    font-size: .75rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text);
+}
+
+.evo-arrow svg {
+    width: 22px;
+    height: 22px;
+    color: var(--muted);
+}
+
+/* ---------- Golpes ---------- */
+
+.moves {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.move {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: .875rem;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.move:last-child {
+    border-bottom: 0;
+}
+
+.move__level {
+    flex: none;
+    min-width: 54px;
+    padding: 3px 0;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 600;
+    text-align: center;
+    text-transform: none;
+}
+
+.more-moves {
+    margin-top: 16px;
+}
+
+.more-moves summary {
+    padding: 12px 0;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--brand);
+    cursor: pointer;
+}
+
+/* ---------- Skeleton / erro ---------- */
+
+.skeleton {
+    display: grid;
+    gap: 14px;
+}
+
+.skeleton span {
+    height: 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--soft), var(--line), var(--soft));
+    background-size: 200% 100%;
+    animation: shimmer 1.2s linear infinite;
+}
+
+.skeleton span:nth-child(2n) {
+    width: 70%;
+}
+
+.panel-error {
+    padding: 24px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: .875rem;
+}
+
+.panel-error button {
+    margin-top: 10px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 500;
+}
+
+/* ---------- Telas maiores: vira um "card de celular" centralizado ---------- */
+
+@media (min-width: 720px) {
+    .detail {
+        width: 420px;
+        height: min(880px, calc(100vh - 48px));
+        margin: auto;
+        border-radius: 32px;
+        box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .45);
+    }
+
+    .detail__hero {
+        padding-top: 16px;
+    }
+
+    .detail__panel {
+        padding-bottom: 32px;
+    }
+}
+
+@media (max-width: 400px) {
+    .detail__panel {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .tab {
+        padding-left: 0;
+        padding-right: 0;
+        font-size: .8125rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .detail__name {
+        font-size: 1.875rem;
+    }
+
+    .tab {
+        font-size: .75rem;
+    }
+
+    .defenses {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

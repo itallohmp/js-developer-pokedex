@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Pokédex feita com JavaScript puro consumindo a PokeAPI.">
+    <title>Pokédex</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+    <!-- Font Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/pokedex.css">
+    <link rel="stylesheet" href="assets/css/detail.css">
+</head>
+
+<body>
+    <main class="app">
+        <header class="topbar">
+            <h1 class="topbar__title">Pokedex</h1>
+            <button id="filterButton" class="icon-btn" type="button" aria-label="Filters" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M10 6h10M4 12h2M10 12h10M4 18h2M10 18h10" /></svg>
+                <span id="filterBadge" class="icon-btn__badge" hidden></span>
+            </button>
+        </header>
+
+        <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <span class="sr-only">Search Pokémon</span>
+            <input id="searchInput" type="search" placeholder="Search by name or number" autocomplete="off" enterkeyhint="search">
+        </label>
+
+        <div id="activeFilters" class="active-filters" aria-live="polite"></div>
+
+        <ol id="pokemonList" class="pokemons" aria-label="Pokémon list"></ol>
+
+        <div id="statusMessage" class="status" hidden></div>
+        <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+    </main>
+
+    <button id="backToTop" class="fab" type="button" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </button>
+
+    <!-- Filtros -->
+    <dialog id="filterSheet" class="sheet" aria-labelledby="filterTitle">
+        <div class="sheet__handle" aria-hidden="true"></div>
+        <header class="sheet__header">
+            <h2 id="filterTitle">Filters</h2>
+            <button class="sheet__close" type="button" data-close-sheet aria-label="Close filters">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+        </header>
+
+        <label class="switch">
+            <input id="favoritesToggle" type="checkbox">
+            <span class="switch__track" aria-hidden="true"></span>
+            <span>Only favorites</span>
+        </label>
+
+        <h3 class="sheet__subtitle">Type</h3>
+        <div id="typeOptions" class="type-options" role="radiogroup" aria-label="Filter by type"></div>
+    </dialog>
+
+    <!-- Detalhe -->
+    <dialog id="detail" class="detail" aria-label="Pokémon details"></dialog>
+
+    <script src="assets/js/pokemon-model.js"></script>
+    <script src="assets/js/poke-api.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/detail.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
